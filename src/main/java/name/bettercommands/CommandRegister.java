@@ -44,6 +44,7 @@ public class CommandRegister {
 
 
         // Explode command
+        
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register((Commands.literal("explode").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes((c) -> {
                 Level var2 = c.getSource().getLevel();
@@ -76,9 +77,8 @@ public class CommandRegister {
             }))))));
         });
 
-
-
         // Name command
+        
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register((Commands.literal("name").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes((c) -> {
                 c.getSource().getEntity().getWeaponItem().set(DataComponents.ITEM_NAME, Component.nullToEmpty(c.getSource().getEntity().getWeaponItem().getItem().getDefaultInstance().getItemName().getString()));
@@ -97,6 +97,7 @@ public class CommandRegister {
         });
 
         // Durability command
+        
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register((Commands.literal("durability").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes((c) -> {
                 c.getSource().getEntity().getWeaponItem().setDamageValue(0);
@@ -137,6 +138,7 @@ public class CommandRegister {
 
 
         // Fill container command
+        
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register((Commands.literal("fillcontainer").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes((c) -> {
                 c.getSource().getEntity().getWeaponItem().set(DataComponents.CONTAINER_LOOT, null);
@@ -160,6 +162,7 @@ public class CommandRegister {
 
 
         // Web command
+        
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register((Commands.literal("web").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes((c) -> {
                 BlockState oldStateBottom = c.getSource().getLevel().getBlockState(new BlockPos(c.getSource().getEntity().blockPosition()));
@@ -183,6 +186,7 @@ public class CommandRegister {
             }))));
         });
 
+        // Launch command
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register((Commands.literal("launch").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes((c) -> {
@@ -220,10 +224,11 @@ public class CommandRegister {
             ))))))));
         });
 
+        // Heal command
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register((Commands.literal("heal").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes((c) -> {
-                c.getSource().getPlayer().heal(1000000);
+                c.getSource().getPlayer().heal(1000);
                 c.getSource().sendSuccess(() -> Component.literal("Healed to full"), false);
                 return 1;
             })).then((Commands.argument("selector", EntityArgument.entity()).executes((c) -> {
@@ -272,5 +277,33 @@ public class CommandRegister {
                 return 1;
             }))));
         });
+
+        // Set food level command
+        
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+			dispatcher.register(( Commands.literal("setfoodlevel").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes((c) -> {
+				Objects.requireNonNull(c.getSource().getPlayer()).getFoodData().setFoodLevel(20);
+				c.getSource().getPlayer().getFoodData().setSaturation(20);
+				c.getSource().sendSuccess(() -> Component.literal("Set food to full"), false);
+				return 1;
+			})).then((Commands.argument("selector", EntityArgument.player()).executes((c) -> {
+				EntityArgument.getPlayer(c, "selector").getFoodData().setFoodLevel(20);
+				EntityArgument.getPlayer(c, "selector").getFoodData().setSaturation(20);
+				String name = EntityArgument.getPlayer(c, "selector").getName().getString();
+				c.getSource().sendSuccess(() -> Component.literal("Set " + name + "'s food to full"), false);
+				return 1;
+			})).then((Commands.argument("food_amount", IntegerArgumentType.integer(0, 20)).executes((c) -> {
+				EntityArgument.getPlayer(c, "selector").getFoodData().setFoodLevel(IntegerArgumentType.getInteger(c, "food_amount"));
+				String name = EntityArgument.getPlayer(c, "selector").getName().getString();
+				c.getSource().sendSuccess(() -> Component.literal("Set " + name + "'s food to " + IntegerArgumentType.getInteger(c, "food_amount")), false);
+				return 1;
+			})).then((Commands.argument("saturation_amount", IntegerArgumentType.integer(0, 20)).executes((c) -> {
+				EntityArgument.getPlayer(c, "selector").getFoodData().setFoodLevel(IntegerArgumentType.getInteger(c, "food_amount"));
+				EntityArgument.getPlayer(c, "selector").getFoodData().setSaturation(IntegerArgumentType.getInteger(c, "saturation_amount"));
+				String name = EntityArgument.getPlayer(c, "selector").getName().getString();
+				c.getSource().sendSuccess(() -> Component.literal("Set " + name + "'s food to " + IntegerArgumentType.getInteger(c, "food_amount") + " with " + IntegerArgumentType.getInteger(c, "saturation_amount") + " saturation"), false);
+				return 1;
+			}))))));
+		});
     }
 }
