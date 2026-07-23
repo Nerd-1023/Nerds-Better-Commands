@@ -6,7 +6,7 @@ GitHub source:
 * 1.21.9
 * 1.21.11
 
-Update 1.2 with the new features added
+Update v2.0 with the new features added
 
 Fixes:
 * /fillcontainer shouldn't work on all items, and only containers that accept loot.
