@@ -359,5 +359,23 @@ public class CommandRegister {
                 return 1;
             }))))));
         });
+        
+        // Disenchant Command
+        
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+            dispatcher.register((Commands.literal("disenchant").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))).then(Commands.argument("targets", EntityArgument.entities()).then((Commands.argument("enchantment", ResourceArgument.resource(registryAccess, Registries.ENCHANTMENT)).executes((c) -> {
+                Holder.Reference<Enchantment> EnchantmentToRemove = ResourceArgument.getEnchantment(c, "enchantment");
+                ItemEnchantments newEnchantments = EnchantmentHelper.updateEnchantments(c.getSource().getEntity().getWeaponItem(), (enchantments) -> {
+                    enchantments.removeIf((enchantment) -> {
+                        return enchantment.is(EnchantmentToRemove);
+                    });
+                });
+                c.getSource().getEntity().getWeaponItem().set(DataComponents.ENCHANTMENTS, newEnchantments);
+                String PlayerName = c.getSource().getEntity().getPlainTextName();
+                String EnchantmentName = ResourceArgument.getEnchantment(c, "enchantment").getRegisteredName();
+                c.getSource().sendSuccess(() -> Component.literal("Removed " + EnchantmentName + " from " + PlayerName + "'s item"), false);
+                return 1;
+            })))));
+        });
     }
 }
