@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "nerds-better-commands",
+	"version": "1.1+26.2",
+	"name": "Nerd's Better Commands",
+	"description": "Adds some new commands that make creative mode more fun.",
+	"authors": [
+		"TheKingOfNerds",
+		"jacobxny"
+	],
+	"contact": {
+	},
+	"license": "GPL-3.0",
+	"icon": "assets/modid/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"name.bettercommands.BetterCommands"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
