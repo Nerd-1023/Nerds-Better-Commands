@@ -1,8 +1,6 @@
 Command ideas are described in more detail in files in the new_command_code_to_add folder. Can sometimes include code.
 
 # Things to add:
-Update v2.0 with the new features added
-
 Fixes:
 * /fillcontainer shouldn't work on all items, and only containers that accept loot.
 * /durability shouldn't work on non-tools and things that don't have a max durability
@@ -16,7 +14,6 @@ New commands:
 * /givepotion (and similar stuff, gives a potion with an effect, color, duration, etc)
 * /maxenchants (enchants an item with max level enchants, can even go to 255, options to disable certain ones like kb or thorns if you don't want them)
 * /getingredients (you can put in a recipe and it gives you all the stuff you need, option to give you the crafting table/furnace/other stuff if it's a vanilla table)
-* /disenchant (removes specified enchantments from held items)
 * /attack (makes one mob mad at another, for example /attack @s @e[type=enderman] would make all endermen mad at the entity running the command, without needing to use /damage)
 * /calm (same as last, but only one argument so /calm @e[type=enderman] would make all endermen stop attacking)
 * /air, /burn, and /freeze (sets player air level, fire, and powder snow)
@@ -29,10 +26,7 @@ New commands:
 * /portal (generates nether portals and end portals with configurable sizes and dimensions, and end gateways with configurable teleport locations)
 
 Done/working on but not in a released update yet:
-* /launch (does kb in a direction to an entity)
-* /heal (just adds configurable health)
-* /sethunger (gives more control over hunger bar)
-* /raid (trigger a raid without needing bad omen and waiting for like a minute)
+* /disenchant (removes specified enchantments from held items)
 
 Versions to add:
 * 1.12.x (I know 1.12.2 is big for forge but IDK about fabric. Delete this if it wouldn't be worth it)
