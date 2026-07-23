@@ -8,7 +8,6 @@ Fixes:
 New commands:
 * /cooldown (like pearls, diables an item for a set amount of time)
 * /dye (dyes a dyeable block like glass or wool, can maybe do something with tags to enable modded blocks, should also be able to change dyed blocks)
-* /bonemeal (just does bonemeal effect at a position, maybe an optional count and radius where it will do multiple)
 * /shoot (shoot a projectile like a fireball or arrow from a player without having to do a ton of weird command stuff)
 * /upgrade and /downgrade (does something with tool level like wood to stone to iron, modded compatibility?)
 * /givepotion (and similar stuff, gives a potion with an effect, color, duration, etc)
@@ -19,7 +18,6 @@ New commands:
 * /air, /burn, and /freeze (sets player air level, fire, and powder snow)
 * /abilities (I think there are abilities like flying in player data, this allows these to be set)
 * /repeat (similar to /execute, runs the command multiple times, maybe a limit like 100 times or something so you can't lag stuff as badly)
-* /ifrandom (similar to /execute, runs the command only if a random condition is met, so for example if you say /ifrandom 0.25, then it will have a 25% chance to run the command. can be stacked with /repeat, for example /repeat 20 run ifrandom 0.25 run summon sheep will make 20 attempts to summon a sheep with a 25% chance so on average 5 sheep would spawn)
 * /smelt (smelts an item as if it's in a furnace or other furnace type, depending on arguments)
 * /craft (2 arguments, one chooses a recipe and one says whether it requires a player's items and takes the items)
 * /zombify, /cure (zombifies and cures a mob like a piglin or villager, and options to do it instantly or not)
@@ -27,6 +25,8 @@ New commands:
 
 Done/working on but not in a released update yet:
 * /disenchant (removes specified enchantments from held items)
+* /bonemeal (just does bonemeal effect at a position)
+* /ifrandom (similar to /execute, runs the command only if a random condition is met, so for example if you say /ifrandom 0.25, then it will have a 25% chance to run the command. can be stacked with /repeat, for example /repeat 20 run ifrandom 0.25 run summon sheep will make 20 attempts to summon a sheep with a 25% chance so on average 5 sheep would spawn)
 
 Versions to add:
 * 1.12.x (I know 1.12.2 is big for forge but IDK about fabric. Delete this if it wouldn't be worth it)
