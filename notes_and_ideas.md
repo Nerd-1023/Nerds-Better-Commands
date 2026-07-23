@@ -22,6 +22,14 @@ New commands:
 * /craft (2 arguments, one chooses a recipe and one says whether it requires a player's items and takes the items)
 * /zombify, /cure (zombifies and cures a mob like a piglin or villager, and options to do it instantly or not)
 * /portal (generates nether portals and end portals with configurable sizes and dimensions, and end gateways with configurable teleport locations)
+* /givealleffects (gives all effects, all positive effects, or all negative effects, at a specified level)
+* /pride (builds pride flags out of wool, suggestion from a while ago
+* /formattedchat (emojis, formatting)
+* /importantmessage (/msg but with a ping sound and colored text)
+* /tpto (dimensions, biomes, structures, random with radius and center)
+* /kit (lets you save, load, and export inventories as a bunch of text to load later)
+* /structure (generates corner structure blocks around an area)
+* /ping (says a player's ping to the server)
 
 Done/working on but not in a released update yet:
 * /disenchant (removes specified enchantments from held items)
